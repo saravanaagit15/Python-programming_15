@@ -1,0 +1,341 @@
+print("** solve --- kill --- win **")
+import random
+print("""
+====================================================
+           ✈️  TIME LOOP: FLIGHT 731  ✈️
+====================================================
+
+You wake up on a flight...
+
+Something feels... wrong.
+
+The same announcement.
+The same faces.
+The same fear.
+
+💀 The plane has been hijacked.
+
+You don’t know how...
+but you remember everything.
+
+Every failure.
+Every mistake.
+
+⏳ You are trapped in a TIME LOOP.
+
+Each time you fail...
+the day resets.
+
+But your memory remains.
+
+----------------------------------------------------
+
+🎯 YOUR MISSION:
+
+→ Solve puzzles to uncover hidden clues
+→ Identify and eliminate the terrorist
+→ Take control of the aircraft
+→ Save all passengers
+
+----------------------------------------------------
+
+⚠️ GAME RULES:
+
+→ Every decision matters
+→ One wrong move = RESET
+→ Think carefully before answering
+→ Use logic, memory, and observation
+
+----------------------------------------------------
+
+🧠 REMEMBER:
+
+"This is not your first attempt..."
+
+The loop will continue...
+
+UNTIL YOU BREAK IT.
+
+----------------------------------------------------
+
+Press 'y' to start your mission...
+
+Good luck.
+====================================================
+""")
+
+start = input("Click 'y' to start the game: ").strip().lower()
+def puzzle1():
+
+    print("\nYou enter the airplane bathroom...")
+    print("A phone lies near the sink. The screen flashes:\n")
+    print("'ONLY THE OBSERVANT SURVIVE'\n")
+    print("""
+-
+
+You find a locked phone in the airplane bathroom.
+
+🔒 OBJECTIVE:
+Find the 4-digit password.
+
+Solve all clues to get each digit.
+
+Combine them in order.
+
+Unlock the phone to reveal the hidden message.
+""")
+
+    # 🔢 Q1 → 1
+    q1 = input("""
+Clue 1:
+"I am the beginning of everything,
+but I am not zero."
+
+Who am I? 
+""").strip()
+
+    if q1 != "1":
+        print("❌ The phone vibrates... Wrong.")
+        return False
+
+
+    # 🔢 Q2 → 5
+    q2 = input("""Clue:
+
+I am not written directly.
+
+Look at this word:
+
+PNEUMONOULTRAMICROSCOPICSILICOVOLCANOCONIOSIS
+
+Count how many different vowels appear.""").strip()
+
+    if q2 != "5":
+        print("❌ Something feels off...")
+        return False
+
+
+    # 🔢 Q3 → 0
+    q3 = input("""
+Clue 3:
+"I have a twin in alphabet, who am I?"
+""").strip()
+
+    if q3 != "0":
+        print("❌ The screen flickers red...")
+        return False
+
+
+    # 🔢 Q4 → 2 (hard & interesting)
+    q4 = input("""
+Clue 4:
+I am a number.
+
+- I am the only EVEN prime
+- I am greater than 1
+- I cannot be divided by anything except 1 and myself
+
+Who am I?
+""").strip()
+
+    if q4 != "2":
+        print("❌ You hear footsteps outside...")
+        return False
+
+
+    # 🔐 FINAL PASSWORD
+    final = input("""
+Combine all answers to form the 4-digit password.
+
+Enter password: 
+""").strip()
+
+    if final == "1502":
+        return True
+    else:
+        print("❌ Wrong password!")
+        return False
+
+
+def control_flight():
+
+    print("""
+--- FINAL SCENARIO: CONTROL THE FLIGHT ---
+
+You enter the cockpit...
+
+Alarms are blaring.
+
+The control system is locked.
+
+🔒 ENTER 3-DIGIT CODE TO STABILIZE FLIGHT
+
+Rules:
+THE NUMBER IS BETWEEN 777 TO 788
+ENTER THE NUMBER AND SAVE EVERYONE!!!
+You have 5 attempts.
+""")
+
+    code = str(random.randint(777,788))
+
+    attempts = 5
+
+    while attempts > 0:
+        guess = input("\nEnter 3-digit code: ").strip()
+
+        if guess == code:
+            print("""
+✅ SYSTEM UNLOCKED
+
+You stabilize the aircraft...
+
+Passengers are safe.
+
+🎉 YOU WIN
+""")
+            return True
+
+        result = []
+
+        for i in range(3):
+            if guess[i] == code[i]:
+                result.append("PERFECT")
+            elif guess[i] in code:
+                result.append("MISPLACED")
+            else:
+                result.append("NONE")
+
+        print("Hint:", result)
+
+        attempts -= 1
+        if attempts==3:
+            print(code[1])
+        print("Attempts left:", attempts)
+
+    print("""
+💀 SYSTEM FAILURE
+
+The aircraft loses control...
+
+
+--- CRASH ---
+          
+
+          """)
+    print("THE CORRECT CODE IS",code)
+    
+
+    return False
+    
+def final_attack():
+
+    print("""
+You are behind the terrorist...
+
+One wrong move… and everything resets.
+
+Complete all 3 steps to strike.
+""")
+    print("AND KILL HIM!!!!")
+
+    # STEP 1
+    q1 = input("""
+x = [2,4,6,8]
+x.append(x[-1] // 2)
+print(x)
+
+Answer:
+""").strip()
+
+    if q1 != "[2, 4, 6, 8, 4]":
+        return False
+
+    # STEP 2
+    q2 = input("""
+s = "MISSION"
+print(s[::-2])
+
+Answer:
+""").strip()
+
+    if q2 != "NISM":
+        return False
+
+    # STEP 3
+    q3 = input("""
+count = 0
+for i in range(1,6):
+    if i % 2 == 0:
+        count += i
+print(count)
+
+Answer:
+""").strip()
+
+    if q3 != "6":
+        return False
+
+    print("\n⚔️ You strike at the perfect moment...")
+
+    return True
+# -------- MAIN GAME --------
+if start == 'y':
+
+    print("\n--- SCENARIO 1 ---\n")
+
+    print("""Antagonist:
+Good morning, passengers...
+
+This aircraft is no longer under normal control.
+
+Everything now depends on your choices.
+
+Tick… tock.
+""")
+    while True:
+        result = puzzle1()
+        if result:
+            print("\n✅ Phone unlocked!")
+            print("📩 Message: 'SEAT 18F... WATCH HIM.'")
+            break
+        else:
+            print("""
+💀 You failed...
+
+The world fades...
+
+--- DAY RESTARTS ---
+""")
+    print("\n--- SCENARIO 2 ---\n")     
+    print("""
+You look toward seat 18F.
+
+A man sits calmly…
+
+Too calm.
+
+He stands up and walks toward the rear cabin.
+
+You follow him quietly…
+
+He enters a restricted area.
+
+The door locks behind him.
+
+A small screen lights up:
+
+"ONLY THOSE WHO THINK CAN PROCEED""")
+    while True:
+        result2 = final_attack()
+        if result2:
+            print("\n✅ YOU KILLED HIM!!!!")
+            break
+        else:
+            print("""
+💀 You failed...
+
+The world fades...
+
+--- RESTARTS ---
+""")
+    a=control_flight()
